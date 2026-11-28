@@ -19,56 +19,56 @@
 namespace LinearAlgebra { //math.cpp
 	// Represents a vector in two-dimensional space.
 	struct vector2D {
-		float x;
-		float y;
+		double x;
+		double y;
 
 		// Return the result of the corresponding vector or scalar operation.
 		vector2D operator+(const vector2D& v) const;
 		vector2D operator-(const vector2D& v) const;
 		vector2D operator-() const;
-		vector2D operator*(float s) const;
-		vector2D operator/(float s) const;
+		vector2D operator*(double s) const;
+		vector2D operator/(double s) const;
 
 		// Apply the corresponding operation to this vector and return it.
 		vector2D& operator+=(const vector2D& v);
 		vector2D& operator-=(const vector2D& v);
-		vector2D& operator*=(float s);
-		vector2D& operator/=(float s);
+		vector2D& operator*=(double s);
+		vector2D& operator/=(double s);
 
-		float length() const;
+		double length() const;
 	};
 	// Represents a vector in three-dimensional space.
 	struct vector3D {
-		float x;
-		float y;
-		float z;
+		double x;
+		double y;
+		double z;
 
 		// Return the result of the corresponding vector or scalar operation.
 		vector3D operator+(const vector3D& v) const;
 		vector3D operator-(const vector3D& v) const;
 		vector3D operator-() const;
-		vector3D operator*(float s) const;
-		vector3D operator/(float s) const;
+		vector3D operator*(double s) const;
+		vector3D operator/(double s) const;
 
 		// Apply the corresponding operation to this vector and return it.
 		vector3D& operator+=(const vector3D& v);
 		vector3D& operator-=(const vector3D& v);
-		vector3D& operator*=(float s);
-		vector3D& operator/=(float s);
+		vector3D& operator*=(double s);
+		vector3D& operator/=(double s);
 
-		float length() const;
+		double length() const;
 	};
 
 	// Support scalar multiplication with the scalar on the left.
-	vector2D operator*(float s, const vector2D& v);
-	vector3D operator*(float s, const vector3D& v);
+	vector2D operator*(double s, const vector2D& v);
+	vector3D operator*(double s, const vector3D& v);
 
 	// Return the dot product of two vectors.
-	float dot(const vector2D& v1, const vector2D& v2);
-	float dot(const vector3D& v1, const vector3D& v2);
+	double dot(const vector2D& v1, const vector2D& v2);
+	double dot(const vector3D& v1, const vector3D& v2);
 
 	// Return the 2D scalar cross product or the 3D vector cross product.
-	float cross(const vector2D& v1, const vector2D& v2);
+	double cross(const vector2D& v1, const vector2D& v2);
 	vector3D cross(const vector3D& v1, const vector3D& v2);
 }
 namespace LA = LinearAlgebra;
@@ -107,11 +107,11 @@ public:
 class Sphere {
 private:
 	LA::vector3D center;
-	float radius;
+	double radius;
 public:
-	Sphere(LA::vector3D&, float);
+	Sphere(LA::vector3D&, double);
 	LA::vector3D getCenter() const;
-	float getRadius() const;
+	double getRadius() const;
 	~Sphere() = default;
 };
 
@@ -121,10 +121,17 @@ private:
 	LA::vector3D direction;
 public:
 	Ray(LA::vector3D& o, LA::vector3D& d);
-	LA::vector3D at(float);
+	LA::vector3D at(double);
 	LA::vector3D getOrigin() const;
 	LA::vector3D getDirection() const;
 	~Ray() = default;
+};
+
+class HitInfo {
+private:
+	LA::vector3D hitPoint;
+	LA::vector3D normal;
+	double dictance;
 };
 
 #endif // !MAIN_H

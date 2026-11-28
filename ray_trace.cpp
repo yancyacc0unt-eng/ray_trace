@@ -1,18 +1,23 @@
-﻿#include "main.h"
-#include <chrono>
-/*
+﻿/*
 * This file contains the program entry point.
 * And ... Somtimes with a little bit of tests.
+* It is not a finnished project, DO NOT USE!
 */
+#include "main.h"
 
-bool intersect(const Ray& line, const Sphere& ball, float& result) {
+static bool intersect(const Ray& line, const Sphere& ball, double& result) {
 	// calculate abc
 	auto a = LA::dot(line.getDirection(), line.getDirection());
 	auto b = LA::dot((2 * line.getDirection()), (line.getOrigin() - ball.getCenter()));
 	auto c = (line.getOrigin() - ball.getCenter()).length();c = c * c - ball.getRadius() * ball.getRadius();
 	// get the root
-	float t1 = (-b + std::sqrt(b * b - 4.0f * a * c)) / (2.0f * a);
-	float t2 = (-b - std::sqrt(b * b - 4.0f * a * c)) / (2.0f * a);
+	double delta = std::sqrt(b * b - 4.0f * a * c);
+	if (delta == NAN) {
+		result = INFINITE;
+		return false;
+	}
+	double t1 = (-b + delta) / (2.0f * a);
+	double t2 = (-b - delta) / (2.0f * a);
 	// get the neerest meeting point
 	if (t1 >= 0 && t2 >= 0) {
 		result = min(t1, t2);
@@ -33,15 +38,16 @@ bool intersect(const Ray& line, const Sphere& ball, float& result) {
 }
 
 int main(int argc, char* argv[]) {
+	// perpare the dispay
 	SetConsoleOutputCP(CP_UTF8);
-
+	// init the display
 	constexpr short width = 256;
 	constexpr short height = 144;
-
 	Screen screen(width, height);
 	std::vector<Pixel> frame;
-	/* --------test--------
-	float x, y, z, r;
+	// A test about calculating the meeting point of a Ray and aSphere
+	//* --------test--------
+	double x, y, z, r;
 	std::cout << "ball    x:    y:    z:    r:\n";
 	std::cin >> x >> y >> z >> r;
 	LA::vector3D p(x, y, z);
@@ -54,7 +60,7 @@ int main(int argc, char* argv[]) {
 	LA::vector3D d(x, y, z);
 	Ray line(o, d);
 
-	float result = 0;
+	double result = 0;
 	bool meet = intersect(line, ball, result);
 	if (meet) {
 		std::cout << "meeting point:\nx:    y:    z:\n";
@@ -65,60 +71,19 @@ int main(int argc, char* argv[]) {
 	else {
 		std::cout << "dose not meet !";
 	}
-	// --------test--------*/
-	constexpr float topX = 0.0f;
-	constexpr float topY = 54.0f;
-	constexpr float leftX = -52.0f;
-	constexpr float leftY = -54.0f;
-	constexpr float rightX = 52.0f;
-	constexpr float rightY = -54.0f;
-	constexpr float denominator = (leftY - rightY) * (topX - rightX) +
-		(rightX - leftX) * (topY - rightY);
-
-	for (int y = 0; y < height; ++y) {
-		const float pointY = static_cast<float>(height / 2 - y);
-		for (int x = 0; x < width; ++x) {
-			const float pointX = static_cast<float>(x - width / 2);
-			const float redWeight = ((leftY - rightY) * (pointX - rightX) +
-				(rightX - leftX) * (pointY - rightY)) / denominator;
-			const float greenWeight = ((rightY - topY) * (pointX - rightX) +
-				(topX - rightX) * (pointY - rightY)) / denominator;
-			const float blueWeight = 1.0f - redWeight - greenWeight;
-			if (redWeight < 0.0f || greenWeight < 0.0f || blueWeight < 0.0f) {
-				continue;
-			}
-
-			LA::vector2D position{ static_cast<float>(pointX), pointY };
-			Pixel::Color color{
-				static_cast<char>(static_cast<unsigned char>(255.0f * redWeight)),
-				static_cast<char>(static_cast<unsigned char>(255.0f * greenWeight)),
-				static_cast<char>(static_cast<unsigned char>(255.0f * blueWeight))
-			};
-			Pixel pixel(position, color);
-			screen.setPixle(pixel);
-		}
-	}
-
-	const auto outputStart = std::chrono::steady_clock::now();
-	for (int frame = 0; frame < 16; ++frame) {
-		screen.show();
-	}
-	const auto outputElapsed = std::chrono::steady_clock::now() - outputStart;
-	std::cerr << "16 terminal frames: "
-		<< std::chrono::duration<double>(outputElapsed).count() << " s\n";
 	return 0;
 }
-// will remove them to another cpp file later.
 // -------- class implemention --------
-//----
-Sphere::Sphere(LA::vector3D& c, float r) : center(c), radius(r) {
+// will later move them to another file.
+//----sphere
+Sphere::Sphere(LA::vector3D& c, double r) : center(c), radius(r) {
 }
 LA::vector3D Sphere::getCenter() const { return center; }
-float Sphere::getRadius() const { return radius; }
-//----
+double Sphere::getRadius() const { return radius; }
+//----ray
 Ray::Ray(LA::vector3D& o, LA::vector3D& d) : origin(o), direction(d) {
 }
-LA::vector3D Ray::at(float time) {
+LA::vector3D Ray::at(double time) {
 	return origin + time * direction;
 }
 LA::vector3D Ray::getOrigin() const { return origin; }
