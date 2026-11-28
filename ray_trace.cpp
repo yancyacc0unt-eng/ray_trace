@@ -5,34 +5,39 @@
 */
 #include "main.h"
 
-static bool intersect(const Ray& line, const Sphere& ball, double& result) {
+static bool intersect(const Ray& line, const Sphere& ball, HitInfo& result) {
 	// calculate abc
-	auto a = LA::dot(line.getDirection(), line.getDirection());
-	auto b = LA::dot((2 * line.getDirection()), (line.getOrigin() - ball.getCenter()));
-	auto c = (line.getOrigin() - ball.getCenter()).length();c = c * c - ball.getRadius() * ball.getRadius();
+	double a = LA::dot(line.getDirection(), line.getDirection());
+	double b = LA::dot((2 * line.getDirection()), (line.getOrigin() - ball.getCenter()));
+	double _ = (line.getOrigin() - ball.getCenter()).length();
+	double c = _ * _ - ball.getRadius() * ball.getRadius();
+	double delta = b * b - 4.0f * a * c;
+	if (a == 0) return false;
 	// get the root
-	double delta = std::sqrt(b * b - 4.0f * a * c);
-	if (delta == NAN) {
-		result = INFINITE;
-		return false;
-	}
-	double t1 = (-b + delta) / (2.0f * a);
-	double t2 = (-b - delta) / (2.0f * a);
+	HitInfo hit{};
+	auto set = [&](double d) {
+		result.distance = d;
+		result.hitPoint = line.at(d);
+		result.normal = (result.hitPoint - ball.getCenter()) / ball.getRadius();
+	};
+	if (delta > 0) {}
+	else return false;
+	double t1 = (-b + std::sqrt(delta)) / (2.0f * a);
+	double t2 = (-b - std::sqrt(delta)) / (2.0f * a);
 	// get the neerest meeting point
 	if (t1 >= 0 && t2 >= 0) {
-		result = min(t1, t2);
+		set(min(t1, t2));
 		return true;
 	}
 	else if (t1 >= 0) {
-		result = t1;
+		set(t1);
 		return true;
 	}
 	else if (t2 >= 0) {
-		result = t2;
+		set(t2);
 		return true;
 	}
 	else {
-		result = INFINITE;
 		return false;
 	}
 }
@@ -60,13 +65,16 @@ int main(int argc, char* argv[]) {
 	LA::vector3D d(x, y, z);
 	Ray line(o, d);
 
-	double result = 0;
-	bool meet = intersect(line, ball, result);
-	if (meet) {
-		std::cout << "meeting point:\nx:    y:    z:\n";
-		std::cout << line.at(result).x << "  ";
-		std::cout << line.at(result).y << "  ";
-		std::cout << line.at(result).z << "  ";
+	HitInfo result{};
+	if (intersect(line, ball, result)) {
+		std::cout << "meeting point:\nx:    y:    z:\n"
+			<< result.hitPoint.x << " "
+			<< result.hitPoint.y << " "
+			<< result.hitPoint.z << " \n";
+		std::cout << "normal vector:\nx:    y:    z:\n"
+			<< result.normal.x << " "
+			<< result.normal.y << " "
+			<< result.normal.z << " \n";
 	}
 	else {
 		std::cout << "dose not meet !";
@@ -83,8 +91,10 @@ double Sphere::getRadius() const { return radius; }
 //----ray
 Ray::Ray(LA::vector3D& o, LA::vector3D& d) : origin(o), direction(d) {
 }
-LA::vector3D Ray::at(double time) {
+LA::vector3D Ray::at(double time) const {
 	return origin + time * direction;
 }
 LA::vector3D Ray::getOrigin() const { return origin; }
 LA::vector3D Ray::getDirection() const { return direction; }
+//----hitinfo
+HitInfo::HitInfo(LA::vector3D& p, LA::vector3D& n, double& d) : hitPoint(p), normal(n), distance(d) {}

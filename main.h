@@ -121,17 +121,21 @@ private:
 	LA::vector3D direction;
 public:
 	Ray(LA::vector3D& o, LA::vector3D& d);
-	LA::vector3D at(double);
+	LA::vector3D at(double) const;
 	LA::vector3D getOrigin() const;
 	LA::vector3D getDirection() const;
 	~Ray() = default;
 };
 
 class HitInfo {
-private:
+public:
 	LA::vector3D hitPoint;
 	LA::vector3D normal;
-	double dictance;
+	double distance;
+public:
+	HitInfo() = default;
+	HitInfo(LA::vector3D&, LA::vector3D&, double&);
+	~HitInfo() = default;
 };
 
 #endif // !MAIN_H
