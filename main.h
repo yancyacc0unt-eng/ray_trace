@@ -23,17 +23,17 @@ namespace LinearAlgebra { //math.cpp
 		double y;
 
 		// Return the result of the corresponding vector or scalar operation.
-		Vec2D operator+(const Vec2D& v) const;
-		Vec2D operator-(const Vec2D& v) const;
+		Vec2D operator+(const Vec2D&) const;
+		Vec2D operator-(const Vec2D&) const;
 		Vec2D operator-() const;
-		Vec2D operator*(double s) const;
-		Vec2D operator/(double s) const;
+		Vec2D operator*(double) const;
+		Vec2D operator/(double) const;
 
 		// Apply the corresponding operation to this vector and return it.
-		Vec2D& operator+=(const Vec2D& v);
-		Vec2D& operator-=(const Vec2D& v);
-		Vec2D& operator*=(double s);
-		Vec2D& operator/=(double s);
+		Vec2D& operator+=(const Vec2D&);
+		Vec2D& operator-=(const Vec2D&);
+		Vec2D& operator*=(double);
+		Vec2D& operator/=(double);
 
 		double length() const;
 	};
@@ -44,49 +44,47 @@ namespace LinearAlgebra { //math.cpp
 		double z;
 
 		// Return the result of the corresponding vector or scalar operation.
-		Vec3D operator+(const Vec3D& v) const;
-		Vec3D operator-(const Vec3D& v) const;
+		Vec3D operator+(const Vec3D&) const;
+		Vec3D operator-(const Vec3D&) const;
 		Vec3D operator-() const;
-		Vec3D operator*(double s) const;
-		Vec3D operator/(double s) const;
+		Vec3D operator*(double) const;
+		Vec3D operator/(double) const;
 
 		// Apply the corresponding operation to this vector and return it.
-		Vec3D& operator+=(const Vec3D& v);
-		Vec3D& operator-=(const Vec3D& v);
-		Vec3D& operator*=(double s);
-		Vec3D& operator/=(double s);
+		Vec3D& operator+=(const Vec3D&);
+		Vec3D& operator-=(const Vec3D&);
+		Vec3D& operator*=(double);
+		Vec3D& operator/=(double);
 
 		double length() const;
 	};
 
 	// Support scalar multiplication with the scalar on the left.
-	Vec2D operator*(double s, const Vec2D& v);
-	Vec3D operator*(double s, const Vec3D& v);
+	Vec2D operator*(double, const Vec2D&);
+	Vec3D operator*(double, const Vec3D&);
 
 	// Return the dot product of two vectors.
-	double dot(const Vec2D& v1, const Vec2D& v2);
-	double dot(const Vec3D& v1, const Vec3D& v2);
+	double dot(const Vec2D&, const Vec2D&);
+	double dot(const Vec3D&, const Vec3D&);
 
 	// Return the 2D scalar cross product or the 3D vector cross product.
-	double cross(const Vec2D& v1, const Vec2D& v2);
-	Vec3D cross(const Vec3D& v1, const Vec3D& v2);
+	double cross(const Vec2D&, const Vec2D&);
+	Vec3D cross(const Vec3D&, const Vec3D&);
 }
+
+using byte = unsigned char;
 namespace LA = LinearAlgebra;
 
 class Pixel { // screen.cpp
 public:
-	struct Color{
-		char red;
-		char green;
-		char blue;
-	} color{};
-	struct Pos {
-		short x;
-		short y;
-	} position{};
+	byte r;
+	byte g;
+	byte b;
+	short x;
+	short y;
 public:
 	Pixel() = default;
-	Pixel(LA::Vec2D&, Color&);
+	Pixel(const LA::Vec2D&, const LA::Vec3D&);
 	~Pixel() = default;
 };
 
@@ -97,8 +95,8 @@ private:
 	std::vector<Pixel> pixels;
 	std::string frameBuffer;
 public:
-	Screen(short screenWidth, short screenHeight);
-	void set_screen(std::vector<Pixel>& pixelsToSet); // Replace the screen's pixel buffer.
+	Screen(short, short);
+	void set_screen(const std::vector<Pixel>&); // Replace the screen's pixel buffer.
 	void display();
 	void show();
 	~Screen() = default;
@@ -109,7 +107,7 @@ private:
 	LA::Vec3D center;
 	double radius;
 public:
-	Sphere(LA::Vec3D& sphereCenter, double sphereRadius);
+	Sphere(const LA::Vec3D&, double);
 	LA::Vec3D get_center() const;
 	double get_radius() const;
 	~Sphere() = default;
@@ -120,8 +118,8 @@ private:
 	LA::Vec3D origin;
 	LA::Vec3D direction;
 public:
-	Ray(LA::Vec3D& rayOrigin, LA::Vec3D& rayDirection);
-	LA::Vec3D at(double time) const;
+	Ray(const LA::Vec3D&, const LA::Vec3D&);
+	LA::Vec3D at(double) const;
 	LA::Vec3D get_origin() const;
 	LA::Vec3D get_direction() const;
 	~Ray() = default;
@@ -134,7 +132,7 @@ public:
 	double distance;
 public:
 	HitInfo() = default;
-	HitInfo(LA::Vec3D& hitPointValue, LA::Vec3D& normalValue, double& distanceValue);
+	HitInfo(const LA::Vec3D&, const LA::Vec3D&, double);
 	~HitInfo() = default;
 };
 

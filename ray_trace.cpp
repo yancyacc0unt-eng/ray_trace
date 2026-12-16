@@ -83,12 +83,12 @@ int main(int argc, char* argv[]) {
 // -------- class implemention --------
 // will later move them to another file.
 //----sphere
-Sphere::Sphere(LA::Vec3D& sphereCenter, double sphereRadius) : center(sphereCenter), radius(sphereRadius) {
+Sphere::Sphere(const LA::Vec3D& c, double r) : center(c), radius(r) {
 }
 LA::Vec3D Sphere::get_center() const { return center; }
 double Sphere::get_radius() const { return radius; }
 //----ray
-Ray::Ray(LA::Vec3D& rayOrigin, LA::Vec3D& rayDirection) : origin(rayOrigin), direction(rayDirection) {
+Ray::Ray(const LA::Vec3D& o, const LA::Vec3D& d) : origin(o), direction(d) {
 }
 LA::Vec3D Ray::at(double time) const {
 	return origin + time * direction;
@@ -96,4 +96,4 @@ LA::Vec3D Ray::at(double time) const {
 LA::Vec3D Ray::get_origin() const { return origin; }
 LA::Vec3D Ray::get_direction() const { return direction; }
 //----hitinfo
-HitInfo::HitInfo(LA::Vec3D& hitPointValue, LA::Vec3D& normalValue, double& distanceValue) : hitPoint(hitPointValue), normal(normalValue), distance(distanceValue) {}
+HitInfo::HitInfo(const LA::Vec3D& p, const LA::Vec3D& n, double d) : hitPoint(p), normal(n), distance(d) {}
