@@ -1,0 +1,4 @@
+for types : TypeNamePascalStyle
+for variables : newVarName
+for macros : BIG_SNAKE_NAME
+for functions : small_snake_name

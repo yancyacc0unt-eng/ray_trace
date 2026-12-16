@@ -19,31 +19,31 @@
 
 namespace LinearAlgebra {
 	// These operators return new vectors, leaving the original operands unchanged.
-	vector2D vector2D::operator+(const vector2D& v) const {
+	Vec2D Vec2D::operator+(const Vec2D& v) const {
 		return {
 			x + v.x,
 			y + v.y
 		};
 	}
-	vector2D vector2D::operator-(const vector2D& v) const {
+	Vec2D Vec2D::operator-(const Vec2D& v) const {
 		return {
 			x - v.x,
 			y - v.y
 		};
 	}
-	vector2D vector2D::operator-() const {
+	Vec2D Vec2D::operator-() const {
 		return {
 			-x,
 			-y
 		};
 	}
-	vector2D vector2D::operator*(double s) const {
+	Vec2D Vec2D::operator*(double s) const {
 		return {
 			x * s,
 			y * s
 		};
 	}
-	vector2D vector2D::operator/(double s) const {
+	Vec2D Vec2D::operator/(double s) const {
 		return {
 			x / s,
 			y / s
@@ -51,62 +51,62 @@ namespace LinearAlgebra {
 	}
 
 	// Compound operators update this vector in place and return it for chaining.
-	vector2D& vector2D::operator+=(const vector2D& v) {
+	Vec2D& Vec2D::operator+=(const Vec2D& v) {
 		x += v.x;
 		y += v.y;
 		return *this;
 	}
-	vector2D& vector2D::operator-=(const vector2D& v) {
+	Vec2D& Vec2D::operator-=(const Vec2D& v) {
 		x -= v.x;
 		y -= v.y;
 		return *this;
 	}
-	vector2D& vector2D::operator*=(double s) {
+	Vec2D& Vec2D::operator*=(double s) {
 		x *= s;
 		y *= s;
 		return *this;
 	}
-	vector2D& vector2D::operator/=(double s) {
+	Vec2D& Vec2D::operator/=(double s) {
 		x /= s;
 		y /= s;
 		return *this;
 	}
 
 	// The 2D vector length is its Euclidean distance from the origin.
-	double vector2D::length() const {
+	double Vec2D::length() const {
 		return std::sqrt(x * x + y * y);
 	}
 	
 	// 3D arithmetic follows the same component-wise behavior as the 2D operators.
-	vector3D vector3D::operator+(const vector3D& v) const {
+	Vec3D Vec3D::operator+(const Vec3D& v) const {
 		return {
 			x + v.x,
 			y + v.y,
 			z + v.z
 		};
 	}
-	vector3D vector3D::operator-(const vector3D& v) const {
+	Vec3D Vec3D::operator-(const Vec3D& v) const {
 		return {
 			x - v.x,
 			y - v.y,
 			z - v.z
 		};
 	}
-	vector3D vector3D::operator-() const {
+	Vec3D Vec3D::operator-() const {
 		return {
 			-x,
 			-y,
 			-z
 		};
 	}
-	vector3D vector3D::operator*(double s) const {
+	Vec3D Vec3D::operator*(double s) const {
 		return {
 			x * s,
 			y * s,
 			z * s
 		};
 	}
-	vector3D vector3D::operator/(double s) const {
+	Vec3D Vec3D::operator/(double s) const {
 		return {
 			x / s,
 			y / s,
@@ -115,25 +115,25 @@ namespace LinearAlgebra {
 	}
 
 	// Compound operators update this vector in place and return it for chaining.
-	vector3D& vector3D::operator+=(const vector3D& v) {
+	Vec3D& Vec3D::operator+=(const Vec3D& v) {
 		x += v.x;
 		y += v.y;
 		z += v.z;
 		return *this;
 	}
-	vector3D& vector3D::operator-=(const vector3D& v) {
+	Vec3D& Vec3D::operator-=(const Vec3D& v) {
 		x -= v.x;
 		y -= v.y;
 		z -= v.z;
 		return *this;
 	}
-	vector3D& vector3D::operator*=(double s) {
+	Vec3D& Vec3D::operator*=(double s) {
 		x *= s;
 		y *= s;
 		z *= s;
 		return *this;
 	}
-	vector3D& vector3D::operator/=(double s) {
+	Vec3D& Vec3D::operator/=(double s) {
 		x /= s;
 		y /= s;
 		z /= s;
@@ -141,32 +141,32 @@ namespace LinearAlgebra {
 	}
 
 	// The 3D vector length is its Euclidean distance from the origin.
-	double vector3D::length() const {
+	double Vec3D::length() const {
 		return std::sqrt(x * x + y * y + z * z);
 	}
 
 	// Scalar-left overloads allow multiplication in either operand order.
-	vector2D operator*(double s, const vector2D& v) {
+	Vec2D operator*(double s, const Vec2D& v) {
 		return v * s;
 	}
-	vector3D operator*(double s, const vector3D& v) {
+	Vec3D operator*(double s, const Vec3D& v) {
 		return v * s;
 	}
 
 	// Dot products measure alignment and return a scalar.
-	double dot(const vector2D& v1, const vector2D& v2) {
+	double dot(const Vec2D& v1, const Vec2D& v2) {
 		return v1.x * v2.x + v1.y * v2.y;
 	}
-	double dot(const vector3D& v1, const vector3D& v2) {
+	double dot(const Vec3D& v1, const Vec3D& v2) {
 		return v1.x * v2.x + v1.y * v2.y + v1.z * v2.z;
 	}
 
 	// The 2D cross product returns the signed magnitude of the perpendicular component.
-	double cross(const vector2D& v1, const vector2D& v2) {
+	double cross(const Vec2D& v1, const Vec2D& v2) {
 		return v1.x * v2.y - v1.y * v2.x;
 	}
 	// The 3D cross product returns a vector perpendicular to both input vectors.
-	vector3D cross(const vector3D& v1, const vector3D& v2) {
+	Vec3D cross(const Vec3D& v1, const Vec3D& v2) {
 		return {
 			v1.y * v2.z - v1.z * v2.y,
 			v1.z * v2.x - v1.x * v2.z,

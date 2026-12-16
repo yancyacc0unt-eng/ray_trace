@@ -7,34 +7,33 @@
 
 static bool intersect(const Ray& line, const Sphere& ball, HitInfo& result) {
 	// calculate abc
-	double a = LA::dot(line.getDirection(), line.getDirection());
-	double b = LA::dot((2 * line.getDirection()), (line.getOrigin() - ball.getCenter()));
-	double _ = (line.getOrigin() - ball.getCenter()).length();
-	double c = _ * _ - ball.getRadius() * ball.getRadius();
-	double delta = b * b - 4.0f * a * c;
-	if (a == 0) return false;
+	double quadraticA = LA::dot(line.get_direction(), line.get_direction());
+	double quadraticB = LA::dot((2 * line.get_direction()), (line.get_origin() - ball.get_center()));
+	double originOffsetLength = (line.get_origin() - ball.get_center()).length();
+	double quadraticC = originOffsetLength * originOffsetLength - ball.get_radius() * ball.get_radius();
+	double discriminant = quadraticB * quadraticB - 4.0f * quadraticA * quadraticC;
+	if (quadraticA == 0) return false;
 	// get the root
-	HitInfo hit{};
-	auto set = [&](double d) {
-		result.distance = d;
-		result.hitPoint = line.at(d);
-		result.normal = (result.hitPoint - ball.getCenter()) / ball.getRadius();
+	auto setResult = [&](double distance) {
+		result.distance = distance;
+		result.hitPoint = line.at(distance);
+		result.normal = (result.hitPoint - ball.get_center()) / ball.get_radius();
 	};
-	if (delta > 0) {}
+	if (discriminant > 0) {}
 	else return false;
-	double t1 = (-b + std::sqrt(delta)) / (2.0f * a);
-	double t2 = (-b - std::sqrt(delta)) / (2.0f * a);
+	double firstTime = (-quadraticB + std::sqrt(discriminant)) / (2.0f * quadraticA);
+	double secondTime = (-quadraticB - std::sqrt(discriminant)) / (2.0f * quadraticA);
 	// get the neerest meeting point
-	if (t1 >= 0 && t2 >= 0) {
-		set(min(t1, t2));
+	if (firstTime >= 0 && secondTime >= 0) {
+		setResult(firstTime < secondTime ? firstTime : secondTime);
 		return true;
 	}
-	else if (t1 >= 0) {
-		set(t1);
+	else if (firstTime >= 0) {
+		setResult(firstTime);
 		return true;
 	}
-	else if (t2 >= 0) {
-		set(t2);
+	else if (secondTime >= 0) {
+		setResult(secondTime);
 		return true;
 	}
 	else {
@@ -43,25 +42,6 @@ static bool intersect(const Ray& line, const Sphere& ball, HitInfo& result) {
 }
 
 int main(int argc, char* argv[]) {
-	for (int i = 0;i < 256;i++) {
-		std::cout << '|';
-		Sleep(50);
-		std::cout << "\b/";
-		Sleep(50);
-		std::cout << "\b-";
-		Sleep(50);
-		std::cout << "\b\\";
-		Sleep(50);
-		std::cout << "\b|";
-		Sleep(50);
-		std::cout << "\b/";
-		Sleep(50);
-		std::cout << "\b-";
-		Sleep(50);
-		std::cout << "\b\\";
-		Sleep(50);
-		std::cout << '\b';
-	}return 0;
 	// perpare the dispay
 	SetConsoleOutputCP(CP_UTF8);
 	// init the display
@@ -71,18 +51,18 @@ int main(int argc, char* argv[]) {
 	std::vector<Pixel> frame;
 	// A test about calculating the meeting point of a Ray and aSphere
 	//* --------test--------
-	double x, y, z, r;
+	double xValue, yValue, zValue, radius;
 	std::cout << "ball    x:    y:    z:    r:\n";
-	std::cin >> x >> y >> z >> r;
-	LA::vector3D p(x, y, z);
-	Sphere ball(p, r);
+	std::cin >> xValue >> yValue >> zValue >> radius;
+	LA::Vec3D ballPosition(xValue, yValue, zValue);
+	Sphere ball(ballPosition, radius);
 
 	std::cout << "ray     x:    y:    z:    \nfacing  x:    y:    z:    \n";
-	std::cin >> x >> y >> z;
-	LA::vector3D o(x, y, z);
-	std::cin >> x >> y >> z;
-	LA::vector3D d(x, y, z);
-	Ray line(o, d);
+	std::cin >> xValue >> yValue >> zValue;
+	LA::Vec3D rayOrigin(xValue, yValue, zValue);
+	std::cin >> xValue >> yValue >> zValue;
+	LA::Vec3D rayDirection(xValue, yValue, zValue);
+	Ray line(rayOrigin, rayDirection);
 
 	HitInfo result{};
 	if (intersect(line, ball, result)) {
@@ -103,17 +83,17 @@ int main(int argc, char* argv[]) {
 // -------- class implemention --------
 // will later move them to another file.
 //----sphere
-Sphere::Sphere(LA::vector3D& c, double r) : center(c), radius(r) {
+Sphere::Sphere(LA::Vec3D& sphereCenter, double sphereRadius) : center(sphereCenter), radius(sphereRadius) {
 }
-LA::vector3D Sphere::getCenter() const { return center; }
-double Sphere::getRadius() const { return radius; }
+LA::Vec3D Sphere::get_center() const { return center; }
+double Sphere::get_radius() const { return radius; }
 //----ray
-Ray::Ray(LA::vector3D& o, LA::vector3D& d) : origin(o), direction(d) {
+Ray::Ray(LA::Vec3D& rayOrigin, LA::Vec3D& rayDirection) : origin(rayOrigin), direction(rayDirection) {
 }
-LA::vector3D Ray::at(double time) const {
+LA::Vec3D Ray::at(double time) const {
 	return origin + time * direction;
 }
-LA::vector3D Ray::getOrigin() const { return origin; }
-LA::vector3D Ray::getDirection() const { return direction; }
+LA::Vec3D Ray::get_origin() const { return origin; }
+LA::Vec3D Ray::get_direction() const { return direction; }
 //----hitinfo
-HitInfo::HitInfo(LA::vector3D& p, LA::vector3D& n, double& d) : hitPoint(p), normal(n), distance(d) {}
+HitInfo::HitInfo(LA::Vec3D& hitPointValue, LA::Vec3D& normalValue, double& distanceValue) : hitPoint(hitPointValue), normal(normalValue), distance(distanceValue) {}

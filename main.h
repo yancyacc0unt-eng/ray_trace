@@ -18,58 +18,58 @@
 // Provides vector types and common vector operations.
 namespace LinearAlgebra { //math.cpp
 	// Represents a vector in two-dimensional space.
-	struct vector2D {
+	struct Vec2D {
 		double x;
 		double y;
 
 		// Return the result of the corresponding vector or scalar operation.
-		vector2D operator+(const vector2D& v) const;
-		vector2D operator-(const vector2D& v) const;
-		vector2D operator-() const;
-		vector2D operator*(double s) const;
-		vector2D operator/(double s) const;
+		Vec2D operator+(const Vec2D& v) const;
+		Vec2D operator-(const Vec2D& v) const;
+		Vec2D operator-() const;
+		Vec2D operator*(double s) const;
+		Vec2D operator/(double s) const;
 
 		// Apply the corresponding operation to this vector and return it.
-		vector2D& operator+=(const vector2D& v);
-		vector2D& operator-=(const vector2D& v);
-		vector2D& operator*=(double s);
-		vector2D& operator/=(double s);
+		Vec2D& operator+=(const Vec2D& v);
+		Vec2D& operator-=(const Vec2D& v);
+		Vec2D& operator*=(double s);
+		Vec2D& operator/=(double s);
 
 		double length() const;
 	};
 	// Represents a vector in three-dimensional space.
-	struct vector3D {
+	struct Vec3D {
 		double x;
 		double y;
 		double z;
 
 		// Return the result of the corresponding vector or scalar operation.
-		vector3D operator+(const vector3D& v) const;
-		vector3D operator-(const vector3D& v) const;
-		vector3D operator-() const;
-		vector3D operator*(double s) const;
-		vector3D operator/(double s) const;
+		Vec3D operator+(const Vec3D& v) const;
+		Vec3D operator-(const Vec3D& v) const;
+		Vec3D operator-() const;
+		Vec3D operator*(double s) const;
+		Vec3D operator/(double s) const;
 
 		// Apply the corresponding operation to this vector and return it.
-		vector3D& operator+=(const vector3D& v);
-		vector3D& operator-=(const vector3D& v);
-		vector3D& operator*=(double s);
-		vector3D& operator/=(double s);
+		Vec3D& operator+=(const Vec3D& v);
+		Vec3D& operator-=(const Vec3D& v);
+		Vec3D& operator*=(double s);
+		Vec3D& operator/=(double s);
 
 		double length() const;
 	};
 
 	// Support scalar multiplication with the scalar on the left.
-	vector2D operator*(double s, const vector2D& v);
-	vector3D operator*(double s, const vector3D& v);
+	Vec2D operator*(double s, const Vec2D& v);
+	Vec3D operator*(double s, const Vec3D& v);
 
 	// Return the dot product of two vectors.
-	double dot(const vector2D& v1, const vector2D& v2);
-	double dot(const vector3D& v1, const vector3D& v2);
+	double dot(const Vec2D& v1, const Vec2D& v2);
+	double dot(const Vec3D& v1, const Vec3D& v2);
 
 	// Return the 2D scalar cross product or the 3D vector cross product.
-	double cross(const vector2D& v1, const vector2D& v2);
-	vector3D cross(const vector3D& v1, const vector3D& v2);
+	double cross(const Vec2D& v1, const Vec2D& v2);
+	Vec3D cross(const Vec3D& v1, const Vec3D& v2);
 }
 namespace LA = LinearAlgebra;
 
@@ -86,7 +86,7 @@ public:
 	} position{};
 public:
 	Pixel() = default;
-	Pixel(LA::vector2D&, Color&);
+	Pixel(LA::Vec2D&, Color&);
 	~Pixel() = default;
 };
 
@@ -94,46 +94,47 @@ class Screen {
 private:
 	short width;
 	short height;
-	std::vector<Pixel>pixels;
+	std::vector<Pixel> pixels;
 	std::string frameBuffer;
 public:
-	Screen(short, short);
-	void setScreen(std::vector<Pixel>&); // Replace the screen's pixel buffer.
+	Screen(short screenWidth, short screenHeight);
+	void set_screen(std::vector<Pixel>& pixelsToSet); // Replace the screen's pixel buffer.
+	void display();
 	void show();
 	~Screen() = default;
 };
 
 class Sphere {
 private:
-	LA::vector3D center;
+	LA::Vec3D center;
 	double radius;
 public:
-	Sphere(LA::vector3D&, double);
-	LA::vector3D getCenter() const;
-	double getRadius() const;
+	Sphere(LA::Vec3D& sphereCenter, double sphereRadius);
+	LA::Vec3D get_center() const;
+	double get_radius() const;
 	~Sphere() = default;
 };
 
 class Ray {
 private:
-	LA::vector3D origin;
-	LA::vector3D direction;
+	LA::Vec3D origin;
+	LA::Vec3D direction;
 public:
-	Ray(LA::vector3D& o, LA::vector3D& d);
-	LA::vector3D at(double) const;
-	LA::vector3D getOrigin() const;
-	LA::vector3D getDirection() const;
+	Ray(LA::Vec3D& rayOrigin, LA::Vec3D& rayDirection);
+	LA::Vec3D at(double time) const;
+	LA::Vec3D get_origin() const;
+	LA::Vec3D get_direction() const;
 	~Ray() = default;
 };
 
 class HitInfo {
 public:
-	LA::vector3D hitPoint;
-	LA::vector3D normal;
+	LA::Vec3D hitPoint;
+	LA::Vec3D normal;
 	double distance;
 public:
 	HitInfo() = default;
-	HitInfo(LA::vector3D&, LA::vector3D&, double&);
+	HitInfo(LA::Vec3D& hitPointValue, LA::Vec3D& normalValue, double& distanceValue);
 	~HitInfo() = default;
 };
 

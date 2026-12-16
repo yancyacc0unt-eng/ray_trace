@@ -12,21 +12,23 @@
 * Reset colors, use \033[0m.
 */
 
-Screen::Screen(short w, short h) : width(w), height(h) {
-	LA::vector2D position{};
+Screen::Screen(short screenWidth, short screenHeight) : width(screenWidth), height(screenHeight) {
+	LA::Vec2D position{};
 	Pixel::Color color{};
-	pixels.reserve(static_cast<size_t>(w) * h);
-	const size_t rowCount = static_cast<size_t>((h + 1) / 2);
-	frameBuffer.reserve(3 + rowCount * (static_cast<size_t>(w) * 43 + 9));
-	for (int i = 0; i < w * h; i++) {
+	pixels.reserve(static_cast<size_t>(screenWidth) * screenHeight);
+	const size_t rowCount = static_cast<size_t>((screenHeight + 1) / 2);
+	frameBuffer.reserve(3 + rowCount * (static_cast<size_t>(screenWidth) * 43 + 9));
+	for (int index = 0; index < screenWidth * screenHeight; index++) {
 		pixels.emplace_back(position, color);
 	}
 }
-void Screen::setScreen(std::vector<Pixel>& pxs) {
-	if (pxs.size() != pixels.size()) {
+void Screen::set_screen(std::vector<Pixel>& pixelsToSet) {
+	if (pixelsToSet.size() != pixels.size()) {
 		return;
 	}
-	pixels = pxs;
+	pixels = pixelsToSet;
+}
+void Screen::display() {
 }
 void Screen::show() {
 	frameBuffer.clear();
@@ -64,7 +66,7 @@ void Screen::show() {
 	std::cout.flush();
 }
 
-Pixel::Pixel(LA::vector2D& p, Color& c) : color(c) {
-	position.x = p.x;
-	position.y = p.y;
+Pixel::Pixel(LA::Vec2D& pixelPosition, Color& pixelColor) : color(pixelColor) {
+	position.x = pixelPosition.x;
+	position.y = pixelPosition.y;
 }
