@@ -140,7 +140,9 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="algorithm.cpp" />
     <ClCompile Include="math.cpp" />
+    <ClCompile Include="objects.cpp" />
     <ClCompile Include="ray_trace.cpp" />
     <ClCompile Include="screen.cpp" />
   </ItemGroup>

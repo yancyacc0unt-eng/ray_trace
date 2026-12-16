@@ -139,4 +139,6 @@ public:
 	~HitInfo() = default;
 };
 
+bool intersect(const Ray&, const Sphere&, HitInfo&);
+
 #endif // !MAIN_H
