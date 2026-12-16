@@ -7,22 +7,22 @@
 
 static bool intersect(const Ray& line, const Sphere& ball, HitInfo& result) {
 	// calculate abc
-	double quadraticA = LA::dot(line.get_direction(), line.get_direction());
-	double quadraticB = LA::dot((2 * line.get_direction()), (line.get_origin() - ball.get_center()));
-	double originOffsetLength = (line.get_origin() - ball.get_center()).length();
-	double quadraticC = originOffsetLength * originOffsetLength - ball.get_radius() * ball.get_radius();
-	double discriminant = quadraticB * quadraticB - 4.0f * quadraticA * quadraticC;
-	if (quadraticA == 0) return false;
+	double a = LA::dot(line.get_direction(), line.get_direction());
+	double b = LA::dot((2 * line.get_direction()), (line.get_origin() - ball.get_center()));
+	double tmpVal = (line.get_origin() - ball.get_center()).length();
+	double c = tmpVal * tmpVal - ball.get_radius() * ball.get_radius();
+	double delta = b * b - 4.0f * a * c;
+	if (a == 0) return false;
 	// get the root
 	auto setResult = [&](double distance) {
 		result.distance = distance;
 		result.hitPoint = line.at(distance);
 		result.normal = (result.hitPoint - ball.get_center()) / ball.get_radius();
 	};
-	if (discriminant > 0) {}
+	if (delta > 0) {}
 	else return false;
-	double firstTime = (-quadraticB + std::sqrt(discriminant)) / (2.0f * quadraticA);
-	double secondTime = (-quadraticB - std::sqrt(discriminant)) / (2.0f * quadraticA);
+	double firstTime = (-b + std::sqrt(delta)) / (2.0f * a);
+	double secondTime = (-b - std::sqrt(delta)) / (2.0f * a);
 	// get the neerest meeting point
 	if (firstTime >= 0 && secondTime >= 0) {
 		setResult(firstTime < secondTime ? firstTime : secondTime);
@@ -49,35 +49,11 @@ int main(int argc, char* argv[]) {
 	constexpr short height = 144;
 	Screen screen(width, height);
 	std::vector<Pixel> frame{};
+
 	// --------test--------
-	// A test about calculating the meeting point of a Ray and aSphere
-	double x, y, z, r;
-	std::cout << "ball    x:    y:    z:    r:\n";
-	std::cin >> x >> y >> z >> r;
-	LA::Vec3D p(x, y, z);
-	Sphere ball(p, r);
-
-	std::cout << "ray     x:    y:    z:    \nfacing  x:    y:    z:    \n";
-	std::cin >> x >> y >> z;
-	LA::Vec3D o(x, y, z);
-	std::cin >> x >> y >> z;
-	LA::Vec3D d(x, y, z);
-	Ray line(o, d);
-
-	HitInfo result{};
-	if (intersect(line, ball, result)) {
-		std::cout << "meeting point:\nx:    y:    z:\n"
-			<< result.hitPoint.x << " "
-			<< result.hitPoint.y << " "
-			<< result.hitPoint.z << " \n";
-		std::cout << "normal vector:\nx:    y:    z:\n"
-			<< result.normal.x << " "
-			<< result.normal.y << " "
-			<< result.normal.z << " \n";
-	}
-	else {
-		std::cout << "dose not meet !";
-	}
+	// this is a test about the screen
+	
+	// --------test--------
 	return 0;
 }
 
