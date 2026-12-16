@@ -7,12 +7,15 @@
 */
 #define MAIN_H
 
-#include <iostream>
-#include <vector>
+// standard libraries
+#include <charconv>
 #include <format>
+#include <iostream>
 #include <string>
 #include <tuple>
-#include <charconv>
+#include <vector>
+
+// third-party libraries
 #include <Windows.h>
 
 // Provides vector types and common vector operations.

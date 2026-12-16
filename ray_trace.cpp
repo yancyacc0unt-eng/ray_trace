@@ -42,27 +42,27 @@ static bool intersect(const Ray& line, const Sphere& ball, HitInfo& result) {
 }
 
 int main(int argc, char* argv[]) {
-	// perpare the dispay
+	// perpare the console
 	SetConsoleOutputCP(CP_UTF8);
 	// init the display
 	constexpr short width = 256;
 	constexpr short height = 144;
 	Screen screen(width, height);
-	std::vector<Pixel> frame;
+	std::vector<Pixel> frame{};
+	// --------test--------
 	// A test about calculating the meeting point of a Ray and aSphere
-	//* --------test--------
-	double xValue, yValue, zValue, radius;
+	double x, y, z, r;
 	std::cout << "ball    x:    y:    z:    r:\n";
-	std::cin >> xValue >> yValue >> zValue >> radius;
-	LA::Vec3D ballPosition(xValue, yValue, zValue);
-	Sphere ball(ballPosition, radius);
+	std::cin >> x >> y >> z >> r;
+	LA::Vec3D p(x, y, z);
+	Sphere ball(p, r);
 
 	std::cout << "ray     x:    y:    z:    \nfacing  x:    y:    z:    \n";
-	std::cin >> xValue >> yValue >> zValue;
-	LA::Vec3D rayOrigin(xValue, yValue, zValue);
-	std::cin >> xValue >> yValue >> zValue;
-	LA::Vec3D rayDirection(xValue, yValue, zValue);
-	Ray line(rayOrigin, rayDirection);
+	std::cin >> x >> y >> z;
+	LA::Vec3D o(x, y, z);
+	std::cin >> x >> y >> z;
+	LA::Vec3D d(x, y, z);
+	Ray line(o, d);
 
 	HitInfo result{};
 	if (intersect(line, ball, result)) {
@@ -80,6 +80,7 @@ int main(int argc, char* argv[]) {
 	}
 	return 0;
 }
+
 // -------- class implemention --------
 // will later move them to another file.
 //----sphere
