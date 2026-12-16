@@ -43,6 +43,25 @@ static bool intersect(const Ray& line, const Sphere& ball, HitInfo& result) {
 }
 
 int main(int argc, char* argv[]) {
+	for (int i = 0;i < 256;i++) {
+		std::cout << '|';
+		Sleep(50);
+		std::cout << "\b/";
+		Sleep(50);
+		std::cout << "\b-";
+		Sleep(50);
+		std::cout << "\b\\";
+		Sleep(50);
+		std::cout << "\b|";
+		Sleep(50);
+		std::cout << "\b/";
+		Sleep(50);
+		std::cout << "\b-";
+		Sleep(50);
+		std::cout << "\b\\";
+		Sleep(50);
+		std::cout << '\b';
+	}return 0;
 	// perpare the dispay
 	SetConsoleOutputCP(CP_UTF8);
 	// init the display

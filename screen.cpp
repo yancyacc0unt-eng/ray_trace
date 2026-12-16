@@ -28,14 +28,6 @@ void Screen::setScreen(std::vector<Pixel>& pxs) {
 	}
 	pixels = pxs;
 }
-void Screen::setPixle(Pixel& p) {
-	const int x = width / 2 + p.position.x;
-	const int y = height / 2 - p.position.y;
-	if (x < 0 || x >= width || y < 0 || y >= height) {
-		return;
-	}
-	pixels[y * width + x] = p;
-}
 void Screen::show() {
 	frameBuffer.clear();
 	// Move the cursor to the home position before drawing the next frame.
