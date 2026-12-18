@@ -1,4 +1,3 @@
-#include "main.h"
 /*
 * screen.cpp implements a simple screen that preforms very well.
 * The screen class can display the results to stdout, It is the screen of the porgram.
@@ -7,26 +6,28 @@
 * which it's foreground can be used as a pixel in odd rows,
 * and it's background can be used as a pixel in even rows.
 * 
-* Setting foreground RGB, use \033[38;2;R;G;Bm.
-* Setting background RGB, use \033[48;2;R;G;Bm.
-* Reset colors, use \033[0m.
+* Setting the foreground RGB, use \033[38;2;R;G;Bm.
+* Setting the background RGB, use \033[48;2;R;G;Bm.
+* To reset, use \033[0m. To move the cursour, use \033[
 */
+#include "main.h"
 
 Screen::Screen(short w, short h) : width(w), height(h) {
-	LA::Vec2D position{};
 	LA::Vec3D color{};
-	pixels.reserve(static_cast<size_t>(w) * h);
-	const size_t rowCount = static_cast<size_t>((h + 1) / 2);
-	frameBuffer.reserve(3 + rowCount * (static_cast<size_t>(w) * 43 + 9));
+	
+	pixels.reserve(w * h);
+	const size_t chars = 3 + (h + 1) / 2 * (w * 43 + 9);
+	frameBuffer.reserve(chars);
+
 	for (int index = 0; index < w * h; index++) {
-		pixels.emplace_back(position, color);
+		pixels.emplace_back(color);
 	}
 }
 void Screen::set_screen(const std::vector<Pixel>& p) {
 	if (p.size() != pixels.size()) {
 		return;
 	}
-	pixels = p;
+	else pixels = p;
 }
 void Screen::display() {
 	this->show();
@@ -67,9 +68,7 @@ void Screen::show() {
 	std::cout.flush();
 }
 
-Pixel::Pixel(const LA::Vec2D& p, const LA::Vec3D& c){
-	x = p.x;
-	y = p.y;
+Pixel::Pixel(const LA::Vec3D& c){
 	r = c.x;
 	g = c.y;
 	b = c.z;

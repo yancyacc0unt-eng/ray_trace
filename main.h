@@ -83,11 +83,9 @@ public:
 	byte r;
 	byte g;
 	byte b;
-	short x;
-	short y;
 public:
 	Pixel() = default;
-	Pixel(const LA::Vec2D&, const LA::Vec3D&);
+	Pixel(const LA::Vec3D&);
 	~Pixel() = default;
 };
 
