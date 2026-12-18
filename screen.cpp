@@ -29,7 +29,6 @@ void Screen::set_screen(const std::vector<Pixel>& p) {
 	pixels = p;
 }
 void Screen::display() {
-	this->show();
 }
 void Screen::show() {
 	frameBuffer.clear();
