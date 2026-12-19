@@ -1,4 +1,4 @@
-#include "main.h"
+#include "ray_trace.h"
 
 // ----sphere
 Sphere::Sphere(const LA::Vec3D& c, double r) : center(c), radius(r) {

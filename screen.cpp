@@ -10,7 +10,7 @@
 * Setting the background RGB, use \033[48;2;R;G;Bm.
 * To reset, use \033[0m. To move the cursour, use \033[<n>(A)(B)(C)(D).
 */
-#include "main.h"
+#include "ray_trace.h"
 
 Screen::Screen(short w, short h) : width(w), height(h), buff() {
 	LA::Vec2D position{};

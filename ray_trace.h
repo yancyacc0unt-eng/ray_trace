@@ -10,7 +10,12 @@
 // standard libraries
 #include <charconv>
 #include <format>
+#include <fstream>
 #include <iostream>
+#include <iterator>
+#include <limits>
+#include <sstream>
+#include <stdexcept>
 #include <string>
 #include <tuple>
 #include <vector>
