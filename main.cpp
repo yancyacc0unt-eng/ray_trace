@@ -6,10 +6,10 @@
 #include "ray_trace.h"
 
 struct Config {
-	short w;
-	short h;
+	unsigned short w;
+	unsigned short h;
 
-	short f;
+	unsigned short f;
 
 	LA::Vec3D c1;
 	LA::Vec3D c2;
@@ -124,8 +124,8 @@ int main(int argc, char* argv[]) {
 	// perpare the console
 	SetConsoleOutputCP(CP_UTF8);
 	// init the display
-	const short width = config.w;
-	const short height = config.h;
+	const unsigned short width = config.w;
+	const unsigned short height = config.h;
 	Screen screen{ width, height };
 	std::vector<Pixel> frame{ width * height };
 
@@ -180,6 +180,6 @@ int main(int argc, char* argv[]) {
 		screen.display();
 	}
 	// --------test--------
-
+	system("pause");
 	return 0;
 }
