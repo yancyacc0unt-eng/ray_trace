@@ -93,8 +93,7 @@ class Screen {
 private:
 	short width;
 	short height;
-	static std::string strList[256];
-	std::vector<Pixel> pixels;
+	std::string strList[256];
 	std::string buff;
 public:
 	Screen(short, short);

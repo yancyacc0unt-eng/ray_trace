@@ -32,67 +32,33 @@ void Screen::set_screen(const std::vector<Pixel>& p) {
 			.append(std::to_string(height) + 'A')
 			.append("\033[")
 			.append(std::to_string(width) + 'D');
-		for (short y = 0;y < height;y++) {
-			for (int x = 0; x < width; x++) {
+		for (short y = 0;y < height;y += 2) {
+			for (short x = 0; x < width; x++) {
 				/* Setting foreground RGB. */
 				buff.append("\033[48;2;");
-				buff.append(strList[pixels[y * width + x].r])
+				buff.append(strList[p[y * width + x].r])
 					.append(";")
-					.append(strList[pixels[y * width + x].g])
+					.append(strList[p[y * width + x].g])
 					.append(";")
-					.append(strList[pixels[y * width + x].b])
+					.append(strList[p[y * width + x].b])
 					.append("m");
-				/* Setting background RGB. */ y++; // switch to the next line.
+				/* Setting background RGB. */
 				buff.append("\033[38;2;");
-				buff.append(strList[pixels[y * width + x].r])
+				buff.append(strList[p[(y + 1) * width + x].r])
 					.append(";")
-					.append(strList[pixels[y * width + x].g])
+					.append(strList[p[(y + 1) * width + x].g])
 					.append(";")
-					.append(strList[pixels[y * width + x].b])
+					.append(strList[p[(y + 1) * width + x].b])
 					.append("m");
 				// place the unicode and reset the console.
 				buff.append("\xe2\x96\x84\033[0m");
 			}
+			buff.push_back('\n');
 		}
 	}
 }
 void Screen::display() {
 	std::cout.write(buff.data(), buff.size()).flush();
-}
-void Screen::show() {
-	buff.clear();
-	// Move the cursor to the home position before drawing the next frame.
-	buff.append("\033[H");
-	auto appendComponent = [this](byte value) {
-		char digits[3];
-		const auto result = std::to_chars(digits, digits + sizeof(digits), static_cast<unsigned int>(value));
-		buff.append(digits, static_cast<size_t>(result.ptr - digits));
-	};
-	// Append an ANSI true-color sequence using the supplied foreground/background prefix.
-	auto appendColor = [this, &appendComponent](const Pixel& pixel, const char* prefix) {
-		buff.append(prefix);
-		appendComponent(pixel.r);
-		buff.push_back(';');
-		appendComponent(pixel.g);
-		buff.push_back(';');
-		appendComponent(pixel.b);
-		buff.push_back('m');
-	};
-	for (int y = 0; y < height; y += 2) {
-		buff.append("\033[2K");
-		for (int x = 0; x < width; x++) {
-			// The lower-half block uses its background for the upper pixel and foreground for the lower one.
-			const Pixel& upper = pixels[y * width + x];
-			const Pixel& lower = y + 1 < height ? pixels[(y + 1) * width + x] : upper;
-			appendColor(upper, "\033[48;2;");
-			appendColor(lower, "\033[38;2;");
-			buff.append("\xe2\x96\x84");
-		}
-		buff.append("\033[0m\n");
-	}
-	// Write the completed frame in one batch, then flush it to the terminal.
-	std::cout.write(buff.data(), static_cast<std::streamsize>(buff.size()));
-	std::cout.flush();
 }
 
 Pixel::Pixel(const LA::Vec3D& c){
