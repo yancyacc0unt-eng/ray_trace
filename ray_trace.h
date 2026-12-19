@@ -96,12 +96,12 @@ public:
 
 class Screen {
 private:
-	short width;
-	short height;
+	const unsigned short width;
+	const unsigned short height;
 	std::string strList[256];
 	std::string buff;
 public:
-	Screen(short, short);
+	Screen(const unsigned short, const unsigned short);
 	void set_screen(const std::vector<Pixel>&); // Replace the screen's pixel buffer.
 	void display();
 	void show();

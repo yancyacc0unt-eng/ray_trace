@@ -12,12 +12,9 @@
 */
 #include "ray_trace.h"
 
-Screen::Screen(short w, short h) : width(w), height(h), buff() {
+Screen::Screen(const unsigned short w, const unsigned short h) : width(w), height(h), buff() {
 	LA::Vec2D position{};
 	LA::Vec3D color{};
-
-	//const size_t rowCount = static_cast<size_t>((h + 1) / 2);
-	//buff.reserve(14 + rowCount * (static_cast<size_t>(w) * 43 + 9));
 
 	for (int i = 0;i < 256;++i) {
 		strList[i] = std::to_string(i);

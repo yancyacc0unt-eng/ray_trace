@@ -127,7 +127,7 @@ int main(int argc, char* argv[]) {
 	const unsigned short width = config.w;
 	const unsigned short height = config.h;
 	Screen screen{ width, height };
-	std::vector<Pixel> frame{ width * height };
+	std::vector<Pixel> frame(static_cast<std::size_t>(width * height));
 
 	// --------test--------
 	// this is a test about the screen
