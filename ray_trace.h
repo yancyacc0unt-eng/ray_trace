@@ -23,6 +23,8 @@
 // third-party libraries
 #include <Windows.h>
 
+constexpr auto PI = 3.141592653589793284624633832597;
+
 // Provides vector types and common vector operations.
 namespace LinearAlgebra { //math.cpp
 	// Represents a vector in two-dimensional space.

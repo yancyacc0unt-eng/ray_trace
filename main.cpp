@@ -131,21 +131,31 @@ int main(int argc, char* argv[]) {
 
 	// --------test--------
 	// this is a test about the screen
-	for (int i = 0,srand(time(nullptr));i < config.f;i++) {
-		LA::Vec2D A{ (rand() * 101) % width - width / 2, (rand() * 101) % height - height / 2 },
-			B{ (rand() * 101) % width - width / 2, (rand() * 101) % height - height / 2 },
-			C{ (rand() * 101) % width - width / 2, (rand() * 101) % height - height / 2 };
+	system("cls");
+	srand(time(nullptr) % 6767);
 
-		double w1 = 0.0f,
-			w2 = 0.0f,
-			w3 = 0.0f;
+	LA::Vec2D A{ 0, height / 2 - 1 };
+	LA::Vec2D B{ (A.x * cos(2 * PI / 3) - A.y * sin(2 * PI / 3)), (A.y * cos(2 * PI / 3) + A.x * sin(2 * PI / 3)) };
+	LA::Vec2D C{ (A.x * cos(4 * PI / 3) - A.y * sin(4 * PI / 3)), (A.y * cos(4 * PI / 3) + A.x * sin(4 * PI / 3)) };
 
-		LA::Vec3D C1 = config.c1,
-			C2 = config.c2,
-			C3 = config.c3;
+	double w1 = 0.0f,
+		w2 = 0.0f,
+		w3 = 0.0f;
 
-		LA::Vec2D point{ 0,0 };
-		LA::Vec3D colour{ 0,0,0 };
+	LA::Vec3D C1 = config.c1,
+		C2 = config.c2,
+		C3 = config.c3;
+
+	LA::Vec2D point{ 0,0 };
+	LA::Vec3D colour{ 0,0,0 };
+
+	double theta = 0.0625;
+	for (int f = 0;f < config.f;f++) {
+		std::fill(frame.begin(), frame.end(), LA::Vec3D{});
+
+		A = { (A.x * cos(theta) - A.y * sin(theta)), (A.y * cos(theta) + A.x * sin(theta)) };
+		B = { (B.x * cos(theta) - B.y * sin(theta)), (B.y * cos(theta) + B.x * sin(theta)) };
+		C = { (C.x * cos(theta) - C.y * sin(theta)), (C.y * cos(theta) + C.x * sin(theta)) };
 
 		short xMin = min(min(A.x, B.x), C.x),
 			xMax = max(max(A.x, B.x), C.x),
@@ -180,6 +190,5 @@ int main(int argc, char* argv[]) {
 		screen.display();
 	}
 	// --------test--------
-	system("pause");
 	return 0;
 }
