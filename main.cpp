@@ -151,7 +151,7 @@ int main(int argc, char* argv[]) {
 
 	double theta = 0.0625;
 	for (int f = 0;f < config.f;f++) {
-		std::fill(frame.begin(), frame.end(), LA::Vec3D{});
+		// std::fill(frame.begin(), frame.end(), LA::Vec3D{});
 
 		A = { (A.x * cos(theta) - A.y * sin(theta)), (A.y * cos(theta) + A.x * sin(theta)) };
 		B = { (B.x * cos(theta) - B.y * sin(theta)), (B.y * cos(theta) + B.x * sin(theta)) };
@@ -167,17 +167,12 @@ int main(int argc, char* argv[]) {
 				point.y = y;
 
 				w1 = (((point.x - C.x) * (B.y - C.y)) - ((point.y - C.y) * (B.x - C.x)))
-					/
-					(((A.x - C.x) * (B.y - C.y)) - ((A.y - C.y) * (B.x - C.x)));
+					/ (((A.x - C.x) * (B.y - C.y)) - ((A.y - C.y) * (B.x - C.x)));
 				w2 = (((A.x - C.x) * (point.y - C.y)) - ((A.y - C.y) * (point.x - C.x)))
-					/
-					(((A.x - C.x) * (B.y - C.y)) - ((A.y - C.y) * (B.x - C.x)));
+					/ (((A.x - C.x) * (B.y - C.y)) - ((A.y - C.y) * (B.x - C.x)));
 				w3 = 1 - w1 - w2;
 
-				if (w1 < 0 || w2 < 0 || w3 < 0) {
-					// frame[width * (height / 2 - y) + (x + width / 2)] = LA::Vec3D{ 0,0,0 };
-				}
-				else {
+				if (w1 > 0 && w2 > 0 && w3 > 0) {
 					frame[width * (height / 2 - y - 1) + (x + width / 2)] = LA::Vec3D{
 						(w1 * C1 + w2 * C2 + w3 * C3).x,
 						(w1 * C1 + w2 * C2 + w3 * C3).y,
