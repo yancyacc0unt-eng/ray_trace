@@ -1,6 +1,7 @@
 #include "pch.h"
 
-void func() {
+#include "spinning_triangle.h"
+
+API void test() {
 	std::cout << "Hello world!\n";
-	return;
 }

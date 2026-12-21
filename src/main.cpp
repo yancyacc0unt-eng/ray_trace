@@ -5,6 +5,7 @@
 */
 #include "pch.h"
 #include "ray_trace.h"
+#include "..\test\spinning_triangle\spinning_triangle.h"
 
 struct Config {
 	unsigned short w;
@@ -128,6 +129,8 @@ int main(int argc, char* argv[]) {
 	std::vector<Pixel> frame(static_cast<std::size_t>(width * height));
 
 	// --------test--------
+	test();
+	Sleep(1000);
 	// this is a test about the screen
 	system("cls");
 	srand(time(nullptr) % 6767);

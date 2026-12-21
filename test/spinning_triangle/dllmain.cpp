@@ -1,7 +1,5 @@
 ﻿#include "pch.h"
 
-auto var = float{ 0.0f };
-
 BOOL APIENTRY DllMain(HMODULE hModule,
     DWORD  ul_reason_for_call,
     LPVOID lpReserved

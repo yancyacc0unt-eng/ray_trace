@@ -95,7 +95,7 @@ public:
 	~Screen() = default;
 };
 
-class Sphere {
+class Sphere { // object.cpp
 private:
 	LA::Vec3D center;
 	double radius;
