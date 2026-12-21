@@ -151,7 +151,7 @@ int main(int argc, char* argv[]) {
 
 	double theta = 0.0625;
 	for (int f = 0;f < config.f;f++) {
-		// std::fill(frame.begin(), frame.end(), LA::Vec3D{});
+		std::fill(frame.begin(), frame.end(), LA::Vec3D{});
 
 		A = { (A.x * cos(theta) - A.y * sin(theta)), (A.y * cos(theta) + A.x * sin(theta)) };
 		B = { (B.x * cos(theta) - B.y * sin(theta)), (B.y * cos(theta) + B.x * sin(theta)) };
