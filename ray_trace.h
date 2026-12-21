@@ -92,7 +92,6 @@ public:
 	Screen(const unsigned short, const unsigned short);
 	void set_screen(const std::vector<Pixel>&); // Replace the screen's pixel buffer.
 	void display();
-	void show();
 	~Screen() = default;
 };
 
