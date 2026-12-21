@@ -1,0 +1,15 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": ".\\tmp\\ray_trace.h.obj.dt.obj",
+            "outputs": [
+                ".\\tmp\\ray_trace.h.obj.dt.module.json",
+                ".\\tmp\\ray_trace.h.obj.dt.d.json",
+                ".\\tmp\\ray_trace.pch"
+            ],
+            "requires": []
+        }
+    ]
+}

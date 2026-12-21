@@ -32,6 +32,11 @@
     <ClInclude Include="src\pch.h" />
     <ClInclude Include="src\ray_trace.h" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="test\spinning_triangle\spinning_triangle.vcxproj">
+      <Project>{76fa4be5-2287-4dac-9a26-6311fae662ba}</Project>
+    </ProjectReference>
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
