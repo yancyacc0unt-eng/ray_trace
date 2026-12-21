@@ -9,14 +9,11 @@
 struct Config {
 	unsigned short w;
 	unsigned short h;
-
 	unsigned short f;
-
 	LA::Vec3D c1;
 	LA::Vec3D c2;
 	LA::Vec3D c3;
 };
-
 static std::ifstream open_file(const std::string& str) {
 	std::ifstream file;
 	file.open(str, std::ios::binary);
@@ -135,9 +132,9 @@ int main(int argc, char* argv[]) {
 	system("cls");
 	srand(time(nullptr) % 6767);
 
-	LA::Vec2D A{ 0, height / 2 - 1 };
-	LA::Vec2D B{ (A.x * cos(2 * PI / 3) - A.y * sin(2 * PI / 3)), (A.y * cos(2 * PI / 3) + A.x * sin(2 * PI / 3)) };
-	LA::Vec2D C{ (A.x * cos(4 * PI / 3) - A.y * sin(4 * PI / 3)), (A.y * cos(4 * PI / 3) + A.x * sin(4 * PI / 3)) };
+	LA::Vec2D A{ 0, height / 2 - 1 },
+		B{ (A.x * cos(2 * PI / 3) - A.y * sin(2 * PI / 3)), (A.y * cos(2 * PI / 3) + A.x * sin(2 * PI / 3)) },
+		C{ (A.x * cos(4 * PI / 3) - A.y * sin(4 * PI / 3)), (A.y * cos(4 * PI / 3) + A.x * sin(4 * PI / 3)) };
 
 	double w1 = 0.0f,
 		w2 = 0.0f,
