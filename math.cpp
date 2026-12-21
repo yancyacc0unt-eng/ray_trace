@@ -15,6 +15,7 @@
 * The 3D cross product returns a vector perpendicular to both input vectors.
 * Its direction follows the right-hand rule, and its magnitude is the spanned area.
 */
+#include "pch.h"
 #include "ray_trace.h"
 
 namespace LinearAlgebra {

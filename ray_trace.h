@@ -7,23 +7,9 @@
 */
 #define MAIN_H
 
-// standard libraries
-#include <charconv>
-#include <format>
-#include <fstream>
-#include <iostream>
-#include <iterator>
-#include <limits>
-#include <sstream>
-#include <stdexcept>
-#include <string>
-#include <tuple>
-#include <vector>
+#include "pch.h"
 
-// third-party libraries
-#include <Windows.h>
-
-constexpr auto PI = 3.141592653589793284624633832597;
+constexpr auto PI = 3.141592653589793;
 
 // Provides vector types and common vector operations.
 namespace LinearAlgebra { //math.cpp

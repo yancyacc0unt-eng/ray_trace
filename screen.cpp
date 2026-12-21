@@ -10,6 +10,7 @@
 * Setting the background RGB, use \033[48;2;R;G;Bm.
 * To reset, use \033[0m. To move the cursour, use \033[<n>(A)(B)(C)(D).
 */
+#include "pch.h"
 #include "ray_trace.h"
 
 Screen::Screen(const unsigned short w, const unsigned short h) : width(w), height(h), buff() {

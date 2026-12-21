@@ -3,6 +3,7 @@
 * And ... Somtimes with a little bit of tests.
 * It is not a finnished project, DO NOT USE!
 */
+#include "pch.h"
 #include "ray_trace.h"
 
 struct Config {

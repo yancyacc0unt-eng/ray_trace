@@ -1,3 +1,4 @@
+#include "pch.h"
 #include "ray_trace.h"
 
 bool intersect(const Ray& line, const Sphere& ball, HitInfo& result) {
