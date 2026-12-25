@@ -4,5 +4,4 @@
     <Platform Name="x86" />
   </Configurations>
   <Project Path="ray_trace.vcxproj" Id="fe59d43e-5078-482a-a7e5-f3ddf90deecc" />
-  <Project Path="test/spinning_triangle/spinning_triangle.vcxproj" Id="76fa4be5-2287-4dac-9a26-6311fae662ba" />
 </Solution>

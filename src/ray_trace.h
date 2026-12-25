@@ -1,11 +1,11 @@
-#ifndef MAIN_H
+#ifndef RAY_TRACE_H
 /*
 * This project is an in-progress exploration of building a ray-tracing application.
 * It currently provides foundational vector math,
 * pixel andscreen abstractions, and basic triangle geometry;
 * rendering and other features are still under development.
 */
-#define MAIN_H
+#define RAY_TRACE_H
 
 #include "pch.h"
 
@@ -105,7 +105,6 @@ public:
 	double get_radius() const;
 	~Sphere() = default;
 };
-
 class Ray {
 private:
 	LA::Vec3D origin;
@@ -117,7 +116,6 @@ public:
 	LA::Vec3D get_direction() const;
 	~Ray() = default;
 };
-
 class HitInfo {
 public:
 	LA::Vec3D hitPoint;
@@ -128,7 +126,10 @@ public:
 	HitInfo(const LA::Vec3D&, const LA::Vec3D&, double);
 	~HitInfo() = default;
 };
+bool intersect(const Ray&, const Sphere&, HitInfo&); // algorithm.cpp
 
-bool intersect(const Ray&, const Sphere&, HitInfo&);
+namespace Test {
+	void spinning_triangle();
+}
 
-#endif // !MAIN_H
+#endif // !RAY_TRACE_H
