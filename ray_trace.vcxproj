@@ -19,7 +19,6 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="src\algorithm.cpp" />
     <ClCompile Include="src\main.cpp">
       <SuppressStartupBanner Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</SuppressStartupBanner>
       <WarningLevel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">EnableAllWarnings</WarningLevel>
@@ -30,6 +29,7 @@
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="src\screen.cpp" />
+    <ClCompile Include="test\rainbow_sphere.cpp" />
     <ClCompile Include="test\spinning_triangle.cpp" />
   </ItemGroup>
   <ItemGroup>

@@ -89,6 +89,7 @@ private:
 	std::string strList[256];
 	std::string buff;
 public:
+	Screen() = default;
 	Screen(const unsigned short, const unsigned short);
 	void set_screen(const std::vector<Pixel>&); // Replace the screen's pixel buffer.
 	void display();
@@ -100,6 +101,7 @@ private:
 	LA::Vec3D center;
 	double radius;
 public:
+	Sphere() = default;
 	Sphere(const LA::Vec3D&, double);
 	LA::Vec3D get_center() const;
 	double get_radius() const;
@@ -110,17 +112,27 @@ private:
 	LA::Vec3D origin;
 	LA::Vec3D direction;
 public:
+	Ray() = default;
 	Ray(const LA::Vec3D&, const LA::Vec3D&);
 	LA::Vec3D at(double) const;
 	LA::Vec3D get_origin() const;
 	LA::Vec3D get_direction() const;
 	~Ray() = default;
 };
+class Camera {
+public:
+	LA::Vec3D position;
+	LA::Vec3D facing;
+public:
+	Camera() = default;
+	Camera(LA::Vec3D, LA::Vec3D);
+	~Camera() = default;
+};
 class HitInfo {
 public:
+	double distance;
 	LA::Vec3D hitPoint;
 	LA::Vec3D normal;
-	double distance;
 public:
 	HitInfo() = default;
 	HitInfo(const LA::Vec3D&, const LA::Vec3D&, double);
@@ -129,7 +141,8 @@ public:
 bool intersect(const Ray&, const Sphere&, HitInfo&); // algorithm.cpp
 
 namespace Test {
-	void spinning_triangle();
+	void spinning_triangle(const unsigned short width, const unsigned short height);
+	void rainbow_sphere(const unsigned short width, const unsigned short height);
 }
 
 #endif // !RAY_TRACE_H

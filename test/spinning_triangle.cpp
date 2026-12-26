@@ -3,9 +3,7 @@
 
 namespace Test {
 	// The spinning trriangle test.
-	void spinning_triangle() {
-		const unsigned short width = 1024;
-		const unsigned short height = 576;
+	void spinning_triangle(const unsigned short width, const unsigned short height) {
 		Screen screen{ width, height };
 		std::vector<Pixel> frame(static_cast<std::size_t>(width * height));
 
@@ -24,8 +22,8 @@ namespace Test {
 		LA::Vec2D point{ 0,0 };
 		LA::Vec3D colour{ 0,0,0 };
 
-		const double theta = 0.015625;
-		for (int f = 0;f < 16.f;f++) {
+		const double theta = 0.03125;
+		for (int f = 0;f < 256.f;f++) {
 			std::fill(frame.begin(), frame.end(), LA::Vec3D{});
 
 			A = { (A.x * cos(theta) - A.y * sin(theta)), (A.y * cos(theta) + A.x * sin(theta)) };
@@ -58,6 +56,7 @@ namespace Test {
 			}
 			screen.set_screen(frame);
 			screen.display();
+			Sleep(17);
 		}
 	}
 }

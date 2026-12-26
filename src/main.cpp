@@ -10,6 +10,6 @@ int main(int argc, char* argv[]) {
 	// perpare the console
 	SetConsoleOutputCP(CP_UTF8);
 	// tests
-	Test::spinning_triangle();
+	Test::spinning_triangle(128, 72);
 	return 0;
 }
